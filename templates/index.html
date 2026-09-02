@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube RAG chat</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-badge"><i class="fa-solid fa-play"></i></div>
+      <h1>YouTube RAG chat</h1>
+    </div>
+    <div class="topbar-actions">
+      <span class="topbar-subtitle">Chat with any video's transcript</span>
+      <a href="/eval" class="btn-pill btn-pill-ghost" title="RAG evaluation dashboard">
+        <i class="fa-solid fa-chart-line"></i> Eval dashboard
+      </a>
+      <button id="clear-cache-btn" class="btn-pill btn-pill-ghost" title="Delete all cached video indexes from disk">
+        Clear cache
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- URL input bar -->
+    <form id="load-form" class="load-bar">
+      <input
+        type="text"
+        id="video-url"
+        class="load-input"
+        placeholder="Paste a YouTube URL, e.g. https://youtube.com/watch?v=..."
+        required
+      />
+      <button type="submit" id="load-btn" class="btn-pill btn-pill-brand">
+        <i class="fa-solid fa-arrow-down"></i> Load video
+      </button>
+    </form>
+    <div id="load-status" class="load-status"></div>
+
+    <div class="row g-3 main-row">
+      <!-- LEFT: video player -->
+      <div class="col-lg-5">
+        <div class="video-card">
+          <div class="video-frame">
+            <div id="player"></div>
+            <div id="video-placeholder" class="video-placeholder">
+              <div class="video-placeholder-icon"><i class="fa-solid fa-play"></i></div>
+              <div class="video-placeholder-text">No video loaded yet</div>
+            </div>
+          </div>
+          <div class="video-status-bar">
+            <span id="video-status-badge" class="status-badge status-waiting">Waiting</span>
+            <span id="video-status-text" class="video-status-text">Paste a link above to get started</span>
+          </div>
+          <div class="video-meta">
+            <h6 id="video-title" class="video-meta-title"></h6>
+            <p class="video-meta-sub">
+              <span id="video-channel"></span>
+              <span id="video-language-badge" class="lang-badge" style="display:none;"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: chat -->
+      <div class="col-lg-7">
+        <div class="chat-card">
+          <div class="chat-card-header">
+            <span><i class="fa-regular fa-comment-dots"></i> Chat</span>
+            <div class="chat-header-actions">
+              <button id="summarize-btn" class="btn-pill btn-pill-outline btn-sm-pill" disabled title="Summarize the video">
+                <i class="fa-solid fa-list-ul"></i> Summarize
+              </button>
+              <button id="quiz-btn" class="btn-pill btn-pill-outline btn-sm-pill" disabled title="Generate a quiz from the video">
+                <i class="fa-solid fa-graduation-cap"></i> Quiz me
+              </button>
+              <button id="reset-btn" class="btn-pill btn-pill-outline" disabled>Reset</button>
+            </div>
+          </div>
+          <div id="chat-window" class="chat-window">
+            <div class="chat-empty-state">
+              <i class="fa-solid fa-arrow-up"></i>
+              <p>Load a video above, then ask anything about it</p>
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <form id="chat-form" class="chat-input-form">
+              <input
+                type="text"
+                id="question-input"
+                class="chat-input"
+                placeholder="Ask about the video..."
+                disabled
+                autocomplete="off"
+              />
+              <button type="submit" id="send-btn" class="send-btn" disabled title="Send">
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </form>
+            <div class="chat-input-hint">
+              Example: "What are the main points?" · "Where does it explain X?" · "Summarize the intro."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature strip -->
+    <div class="row g-3 feature-row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <div class="feature-title">Instant transcript search</div>
+            <div class="feature-desc">Jump straight to the relevant moment</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-green"><i class="fa-solid fa-globe"></i></div>
+          <div>
+            <div class="feature-title">Works in any language</div>
+            <div class="feature-desc">Auto-detects the transcript language</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-purple"><i class="fa-solid fa-gem"></i></div>
+          <div>
+            <div class="feature-title">Cached and private</div>
+            <div class="feature-desc">Clear cache anytime, one click</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

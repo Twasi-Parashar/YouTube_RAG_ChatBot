@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+vectorstores/*
+!vectorstores/.gitkeep
+
+eval_data.db
+
+.env
+.DS_Store

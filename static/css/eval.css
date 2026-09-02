@@ -1,0 +1,197 @@
+/* Extends the tokens/classes defined in style.css (topbar, btn-pill, etc.) */
+
+.metric-row {
+  margin-bottom: 22px;
+}
+
+.metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+  height: 100%;
+}
+
+.metric-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ===== Tabs ===== */
+.eval-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eval-tab {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.eval-tab:hover {
+  color: var(--text);
+}
+
+.eval-tab.active {
+  color: var(--brand-red);
+  border-bottom-color: var(--brand-red);
+}
+
+.eval-tab-panel {
+  display: none;
+}
+
+.eval-tab-panel.active {
+  display: block;
+}
+
+/* ===== Panel card (reuses card look) ===== */
+.panel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.panel-card-body {
+  padding: 18px 20px;
+}
+
+.btn-sm-pill {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+/* ===== Table ===== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.eval-table thead th {
+  text-align: left;
+  padding: 10px 20px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  background: #fafafb;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.eval-table tbody td {
+  padding: 10px 20px;
+  border-bottom: 1px solid #f0f1f3;
+  vertical-align: top;
+  max-width: 320px;
+}
+
+.eval-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eval-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.cell-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280px;
+}
+
+.empty-row {
+  text-align: center;
+  color: var(--text-faint);
+  padding: 28px !important;
+}
+
+/* pass/fail/skip pills reused inside table cells */
+.pill-yes { color: #1a8f56; font-weight: 700; }
+.pill-no  { color: var(--brand-red-dark); font-weight: 700; }
+.pill-skip { color: var(--text-faint); font-style: italic; }
+
+/* ===== Add-example form ===== */
+.form-label-sm {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.form-input-sm-custom,
+.form-select-sm-custom {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+  outline: none;
+  background: #fff;
+}
+.form-input-sm-custom:focus,
+.form-select-sm-custom:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px rgba(220, 57, 46, 0.12);
+}
+
+.add-example-status {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  min-height: 1.1em;
+}
+.add-example-status.status-error { color: var(--brand-red); }
+.add-example-status.status-success { color: #1a9c5f; }
+
+.delete-example-btn {
+  border: none;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.delete-example-btn:hover {
+  color: var(--brand-red);
+  background: #fbdcda;
+}
