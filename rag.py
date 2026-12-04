@@ -157,6 +157,30 @@ def _fetch_transcript_once(video_id: str) -> tuple[list[dict], str]:
     # convert to the plain-dict shape the rest of this module expects.
     return fetched.to_raw_data(), transcript.language_code
 
+def _fetch_from_supadata(video_id: str, api_key: str) -> tuple[list[dict], str]:
+    import requests
+
+    try:
+        resp = requests.get(
+            "https://api.supadata.ai/v1/transcript",
+            params={"url": f"https://www.youtube.com/watch?v={video_id}", "mode": "native"},
+            headers={"x-api-key": api_key},
+            timeout=60,
+        )
+    except requests.RequestException as exc:
+        raise TranscriptUnavailableError(f"Could not reach Supadata: {exc}") from exc
+
+    if resp.status_code != 200:
+        raise TranscriptUnavailableError(
+            f"Supadata could not get the transcript (status {resp.status_code}): {resp.text[:200]}"
+        )
+
+    data = resp.json()
+    segments = [
+        {"text": s["text"], "start": s["offset"] / 1000, "duration": s["duration"] / 1000}
+        for s in data["content"]
+    ]
+    return segments, data.get("lang", "unknown")
 
 def fetch_transcript_segments(
     video_id: str, max_attempts: int = 3, backoff_seconds: float = 1.5
@@ -175,6 +199,9 @@ def fetch_transcript_segments(
     are NOT retried, since retrying those wastes time without changing the
     result.
     """
+    api_key = os.getenv("SUPADATA_API_KEY")
+    if api_key:
+        return _fetch_from_supadata(video_id, api_key)
     last_network_error: Exception | None = None
 
     for attempt in range(1, max_attempts + 1):
