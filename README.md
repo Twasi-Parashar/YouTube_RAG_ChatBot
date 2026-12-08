@@ -1,5 +1,7 @@
 # YouTube RAG Chat (Simple Local Version)
 
+https://youtube-rag-chatbot-1-nu2v.onrender.com
+
 Paste a YouTube URL, ask questions about the video, get answers grounded in
 the transcript with clickable timestamp citations that seek the embedded
 player. Runs entirely on your machine — no Docker, no database server.
